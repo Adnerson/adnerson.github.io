@@ -137,12 +137,12 @@ const RECORDINGS = {
   buttonClick: { file: "sounds/button.mp3", volume: 0.6 },
   cancel: { file: "sounds/cancel.mp3", volume: 0.3 },
   pickCard: { file: "sounds/card1.mp3", volume: 0.6 },
-  unpickCard: { file: "sounds/card3.mp3", volume: 1 },
+  unpickCard: { file: "sounds/card3.mp3", volume: 0.6 },
   dealCard: { file: "sounds/cardSlide1.mp3", volume: 0.6 },
   throwCard: { file: "sounds/cardSlide2.mp3", volume: 0.6 },
   shuffleCards: { file: "sounds/cardFan2.mp3", volume: 1 },
-  scoreCard: { file: "sounds/chips1.mp3", volume: 2.5 },
-  handTotal: { file: "sounds/chips2.mp3", volume: 1 },
+  scoreCard: { file: "sounds/chips1.mp3", volume: 0.8 },
+  handTotal: { file: "sounds/chips2.mp3", volume: 0.33 },
 };
 
 // Loads the recordings as the page opens, so they are ready for the first click
