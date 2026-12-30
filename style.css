@@ -1,0 +1,1278 @@
+:root {
+  color-scheme: dark;
+  --blue: #0f8fe8;
+  --panel: #2f3d42;
+  --panel-dark: #1d282c;
+  --text: #fff;
+  --soft-text: #c3d0d2;
+  --card-paper: #fbfaf4;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: #3a4c56 linear-gradient(125deg, #c8413b, #2b5d86);
+  background-attachment: fixed;
+  color: var(--text);
+  font:
+    22px/1.25 "Jersey 10",
+    "VT323",
+    ui-monospace,
+    monospace;
+  overflow-x: clip;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+#background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+#crt {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9;
+  background: repeating-linear-gradient(#0000 0 2px, #0002 2px 4px), radial-gradient(#0000 55%, #0007);
+}
+
+.no-crt #crt {
+  display: none;
+}
+
+/* Photos and project pictures sit above the scan lines, so they stay clear */
+#main-picture,
+.thumbnail,
+.portrait img,
+#profile-button img {
+  position: relative;
+  z-index: 10;
+}
+
+/* Pages and panels */
+.page {
+  position: relative;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2.6vh, 28px);
+  padding: 76px 16px 28px;
+}
+
+section.page {
+  animation: rise 0.28s cubic-bezier(0.2, 1.3, 0.5, 1);
+}
+
+/* This moves top instead of using transform, which would put the pictures
+   back under the scan lines until the animation ends */
+@keyframes rise {
+  from {
+    top: 60px;
+  }
+  to {
+    top: 0;
+  }
+}
+
+.panel {
+  background: var(--panel);
+  border: 3px solid #dfe8e8;
+  border-radius: 14px;
+  box-shadow: 0 7px 0 #0006;
+  padding: 16px;
+}
+
+.wide {
+  width: min(1080px, 100%);
+}
+
+.slim {
+  width: min(460px, 100%);
+}
+
+/* Headings */
+h2 {
+  font-size: 42px;
+  line-height: 1;
+  font-weight: 400;
+  text-align: center;
+  text-shadow: 0 3px 0 #0006;
+  margin: 2px 0 16px;
+}
+
+/* Headings only take the focus so that screen readers start there */
+h2:focus-visible {
+  outline: 0;
+}
+
+h3 {
+  font-size: 32px;
+  line-height: 1;
+  font-weight: 400;
+}
+
+/* Buttons. The colour classes set --color */
+.button {
+  font: inherit;
+  font-size: 26px;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 2px 0 #0005;
+  text-decoration: none;
+  text-align: center;
+  border: 0;
+  border-radius: 10px;
+  min-height: 48px;
+  padding: 10px 20px;
+  cursor: pointer;
+  background: var(--color);
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--color), #000 42%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.button:hover {
+  filter: brightness(1.12);
+}
+
+.button:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--color), #000 42%);
+}
+
+.button:disabled {
+  --color: #56666b;
+  color: #c3d0d2;
+  cursor: default;
+  filter: none;
+}
+
+:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 3px;
+}
+
+.blue {
+  --color: #0b7fd0;
+}
+
+.orange {
+  --color: #c96f00;
+}
+
+.green {
+  --color: #2f8560;
+}
+
+.red {
+  --color: #d93a31;
+}
+
+.grey {
+  --color: #4b5c62;
+}
+
+.back,
+#see-all {
+  width: 100%;
+  margin-top: 20px;
+}
+
+/* Buttons in the corners */
+#options-button,
+#mute-button,
+#profile-button {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  min-height: 44px;
+  font-size: 22px;
+}
+
+#options-button {
+  right: 16px;
+}
+
+#mute-button {
+  right: 124px;
+  width: 48px;
+  padding: 8px;
+}
+
+#mute-button canvas {
+  width: 28px;
+  image-rendering: pixelated;
+}
+
+#profile-button {
+  z-index: auto; /* or the photo would be stuck below the scan lines */
+  left: 16px;
+  gap: 10px;
+  padding: 4px 14px 4px 5px;
+}
+
+#profile-button img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+
+/* Menu page */
+#tagline {
+  font-size: clamp(24px, 3.2vw, 34px);
+  line-height: 1.1;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 3px 0 #0008;
+  max-width: 24em;
+}
+
+/* The hand of cards */
+#hand {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  perspective: 900px;
+  padding: 14px 0 10px;
+  --card-width: min(124px, calc((100vw - 40px) / (var(--card-count) + 0.3) * 1.03));
+}
+
+.card {
+  position: relative;
+  flex: none;
+  width: var(--card-width);
+  aspect-ratio: 5/7;
+  margin-inline: calc(var(--card-width) * -0.02);
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  font: inherit;
+  color: #26343a;
+  transform: translateY(
+      calc(var(--from-middle) * var(--from-middle) * var(--card-width) * 0.012 + var(--lift, 0px))
+    )
+    rotate(calc(var(--from-middle) * 2.2deg));
+  transition: transform 0.16s cubic-bezier(0.2, 1.6, 0.5, 1);
+}
+
+.card.red-suit {
+  color: #e0382f;
+}
+
+.card.name-gap {
+  margin-left: calc(var(--card-width) * 0.3);
+}
+
+.card:hover {
+  z-index: 2;
+}
+
+.card.dragging {
+  z-index: 5;
+  cursor: grabbing;
+  transition: none;
+  transform: scale(1.08);
+}
+
+.card[aria-pressed="true"] {
+  --lift: calc(var(--card-width) * -0.26);
+}
+
+.card > span {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--card-width) * 0.09);
+  background: var(--card-paper);
+  box-shadow:
+    inset 0 0 0 max(2px, calc(var(--card-width) * 0.025)) #c9d3d6,
+    0 calc(var(--card-width) * 0.07) 0 #0005;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  animation: bob 3.6s ease-in-out infinite;
+  animation-delay: calc(var(--index) * -0.45s);
+}
+
+@keyframes bob {
+  50% {
+    translate: 0 -5px;
+    rotate: 0.8deg;
+  }
+}
+
+.card em {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: calc(var(--card-width) * 1.06);
+  line-height: 1;
+  text-shadow: calc(var(--card-width) * 0.03) calc(var(--card-width) * 0.03) 0 #0002;
+}
+
+.card canvas {
+  position: absolute;
+  width: 21%;
+  image-rendering: pixelated;
+  left: 9%;
+  top: 7%;
+}
+
+.card canvas + canvas {
+  left: auto;
+  top: auto;
+  right: 9%;
+  bottom: 7%;
+  rotate: 180deg;
+}
+
+.card.scoring > span {
+  animation: score 0.3s;
+}
+
+@keyframes score {
+  40% {
+    scale: 1.16;
+    rotate: -5deg;
+  }
+}
+
+.card.scoring::after {
+  content: "+" attr(data-chips);
+  position: absolute;
+  bottom: 104%;
+  left: 50%;
+  translate: -50%;
+  color: #fff;
+  background: var(--blue);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 22px;
+}
+
+/* Scoreboard and hand buttons */
+#scoreboard {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 14px;
+  align-items: center;
+  width: min(560px, 100%);
+  background: #17212ad9;
+  border-radius: 12px;
+  padding: 10px 14px 15px 18px;
+}
+
+/* Shown only while a card is picked; the space is kept so nothing jumps */
+#actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  width: min(560px, 100%);
+  transition: transform 0.16s cubic-bezier(0.2, 1.6, 0.5, 1);
+}
+
+#actions .button {
+  flex: 1 1 auto;
+  font-size: 25px;
+  padding-inline: 12px;
+  white-space: nowrap;
+}
+
+#actions.hidden {
+  visibility: hidden;
+  transform: translateY(14px);
+}
+
+#message {
+  flex: 1 1 190px;
+  min-height: 2.1em;
+  display: grid;
+  align-items: center;
+  font-size: 24px;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+#score {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 32px;
+  line-height: 1;
+}
+
+#score b {
+  font-weight: 400;
+  min-width: 64px;
+  text-align: center;
+  padding: 7px 8px;
+  border-radius: 8px;
+  background: #0b7fd0;
+}
+
+#score #multiplier {
+  background: #d93a31;
+}
+
+#score i {
+  font-style: normal;
+  color: #ff8078;
+}
+
+/* Main menu */
+#menu {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  width: min(940px, 100%);
+}
+
+nav.panel {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.4fr;
+  gap: 14px;
+  padding: 14px 14px 20px;
+}
+
+nav .button {
+  font-size: 32px;
+  min-height: 76px;
+  padding: 8px;
+}
+
+nav .big {
+  font-size: 46px;
+}
+
+/* Logo buttons, above the right end of the menu */
+#contact-links {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+#contact-links a {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  background: var(--color);
+  box-shadow: 0 5px 0 #0007;
+}
+
+#contact-links a:hover {
+  filter: brightness(1.2);
+}
+
+#contact-links a:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #0007;
+}
+
+#contact-links svg {
+  width: 32px;
+  fill: #fff;
+}
+
+.github {
+  --color: #161b20;
+}
+
+.linkedin {
+  --color: #0a66c2;
+}
+
+.email {
+  --color: #d93a31;
+}
+
+/* With enough room they sit beside the hand buttons, so they add no height */
+@media (min-width: 860px) {
+  #contact-links {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 18px);
+  }
+}
+
+/* Projects */
+#project-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  text-align: center;
+  background: var(--panel-dark);
+  border: 3px solid var(--color);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.project > b {
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1;
+  width: 100%;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--color);
+}
+
+.poker-chip {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--color);
+  box-shadow:
+    inset 0 0 0 7px #0003,
+    0 5px 0 #0006;
+  border: 8px dashed #fff;
+}
+
+.poker-chip canvas {
+  width: 60px;
+  image-rendering: pixelated;
+}
+
+.project p {
+  color: #e6eeee;
+  flex: 1;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  list-style: none;
+  padding: 0;
+}
+
+.tags li {
+  background: #3f5158;
+  border-radius: 6px;
+  padding: 1px 9px;
+  font-size: 20px;
+}
+
+.reward {
+  background: #101719;
+  border-radius: 8px;
+  width: 100%;
+  padding: 8px;
+  color: #ffd166;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  padding-bottom: 5px;
+}
+
+.button-row .button {
+  flex: 1 1 110px;
+  font-size: 23px;
+  padding-inline: 8px;
+  min-height: 46px;
+}
+
+/* Cards on the Collection and Skills pages. The button is the card's place in
+   the grid, and the face inside it is what you see and what breathes. */
+.hint {
+  text-align: center;
+  color: var(--soft-text);
+  text-wrap: balance;
+  margin: -8px 0 14px;
+}
+
+.joker,
+.skill {
+  aspect-ratio: 5/7;
+  font: inherit;
+  background: none;
+  border: 0;
+  border-radius: 12px;
+  padding: 0;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: transform 0.16s cubic-bezier(0.2, 1.6, 0.5, 1);
+}
+
+.card-face {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: bob 3.6s ease-in-out infinite;
+  animation-delay: calc(var(--index) * -0.45s);
+}
+
+/* Collection */
+.info-area {
+  position: relative;
+}
+
+.joker-list {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 18px;
+  background: var(--panel-dark);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.common {
+  --color: #0b7fd0;
+}
+
+.uncommon {
+  --color: #2f8560;
+}
+
+.rare {
+  --color: #d93a31;
+}
+
+.legendary {
+  --color: #7d4fc4;
+}
+
+.secret {
+  --color: #94690a;
+}
+
+.blueprint {
+  --color: #2c5f8f;
+}
+
+.joker .card-face {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #26343a;
+  background: var(--card-paper);
+  border-radius: 10px;
+  box-shadow:
+    inset 0 0 0 3px #c9d3d6,
+    0 6px 0 #0006;
+  padding: 9px 9px 7px;
+}
+
+.joker.shown {
+  transform: translateY(-6px) rotate(-2deg) scale(1.06);
+}
+
+.joker-art {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: radial-gradient(color-mix(in srgb, var(--color), #fff 28%), var(--color) 75%);
+}
+
+/* Drawn on squared paper, because these aren't built yet */
+.blueprint .joker-art {
+  background:
+    repeating-linear-gradient(#fff3 0 1px, #0000 1px 12px),
+    repeating-linear-gradient(90deg, #fff3 0 1px, #0000 1px 12px), var(--color);
+}
+
+.joker canvas {
+  width: 74%;
+  image-rendering: pixelated;
+}
+
+.joker-name {
+  font-size: 21px;
+  line-height: 1;
+}
+
+/* Secret cards */
+.list-title {
+  text-align: center;
+  margin: 24px 0 14px;
+}
+
+.card-back {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  color: #ffc53d;
+  font-size: 72px;
+  line-height: 1;
+  text-shadow: 0 4px 0 #0006;
+  background: repeating-conic-gradient(#8f2722 0 25%, #a8322c 0 50%) 0 0 / 24px 24px;
+}
+
+/* The "!" on the Collection button after finding a card */
+nav .button {
+  position: relative;
+}
+
+.has-badge::after {
+  content: "!";
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  width: 34px;
+  height: 34px;
+  border: 3px solid #dfe8e8;
+  border-radius: 50%;
+  background: #d93a31;
+  font-size: 26px;
+  line-height: 27px;
+}
+
+#unlock-notice {
+  --color: #94690a;
+  position: fixed;
+  z-index: 5;
+  top: 76px;
+  left: 50%;
+  gap: 12px;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  border: 3px solid #dfe8e8;
+  visibility: hidden;
+  opacity: 0;
+  translate: -50% -30px;
+  transition:
+    translate 0.25s cubic-bezier(0.2, 1.6, 0.5, 1),
+    opacity 0.2s,
+    visibility 0.2s;
+}
+
+#unlock-notice.visible {
+  visibility: visible;
+  opacity: 1;
+  translate: -50% 0;
+}
+
+#unlock-notice canvas {
+  flex: none;
+  width: 40px;
+  image-rendering: pixelated;
+}
+
+/* Clicks pass through the box to the cards behind it */
+.info-box {
+  position: absolute;
+  z-index: 3;
+  width: min(320px, 100%);
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  text-align: center;
+  background: var(--panel);
+  border: 3px solid #dfe8e8;
+  border-radius: 12px;
+  box-shadow: 0 7px 0 #0006;
+  padding: 12px;
+  pointer-events: none;
+}
+
+.info-box h3 {
+  font-size: 28px;
+}
+
+.info-box h3 span {
+  animation: type-in 1ms backwards;
+}
+
+@keyframes type-in {
+  from {
+    visibility: hidden;
+  }
+}
+
+.info-box p {
+  width: 100%;
+  background: var(--card-paper);
+  color: #26343a;
+  border-radius: 8px;
+  padding: 9px 10px;
+  text-wrap: balance;
+}
+
+.info-box mark {
+  background: none;
+  color: #b3271f;
+}
+
+.info-box b {
+  font-weight: 400;
+  line-height: 1;
+  background: var(--color);
+  border-radius: 6px;
+  padding: 5px 18px 6px;
+}
+
+.info-box small {
+  font-size: 20px;
+  line-height: 1;
+  color: var(--soft-text);
+}
+
+/* One project's own page */
+#project-details {
+  display: grid;
+  gap: 18px;
+  justify-items: center;
+}
+
+#project-details.with-pictures {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+.pictures {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+}
+
+#main-picture,
+.thumbnail {
+  display: block;
+  border: 0;
+  padding: 0;
+  background: #fff;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+#main-picture {
+  aspect-ratio: 4/3;
+  border-radius: 12px;
+  cursor: zoom-in;
+}
+
+#main-picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#picture-caption {
+  text-align: center;
+  color: var(--soft-text);
+}
+
+.thumbnails {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.thumbnail {
+  aspect-ratio: 4/3;
+  border-radius: 8px;
+}
+
+.thumbnail[aria-pressed="true"] {
+  box-shadow: 0 0 0 4px #ffc53d;
+}
+
+.thumbnail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-project {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  max-width: 640px;
+  background: var(--panel-dark);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.about-project dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 14px;
+}
+
+.about-project dt {
+  color: #ffc53d;
+}
+
+.about-project dd {
+  margin: 0;
+}
+
+.about-project .tags {
+  justify-content: flex-start;
+}
+
+.about-project .reward {
+  text-align: center;
+}
+
+#picture-viewer {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  padding: 12px;
+  background: #101719;
+  cursor: zoom-out;
+}
+
+#picture-viewer img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#picture-viewer .button {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+/* About */
+#about-content {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  font-size: 24px;
+}
+
+#about-content > div {
+  background: var(--panel-dark);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+#about-content p + p {
+  margin-top: 0.8em;
+}
+
+.portrait {
+  width: 196px;
+  height: 196px;
+  margin: 0 auto 18px;
+  overflow: hidden;
+}
+
+.portrait img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+#about-content ul + h3 {
+  margin-top: 20px;
+}
+
+.history {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.history li {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  background: var(--panel);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.history time {
+  background: #d93a31;
+  border-radius: 6px;
+  text-align: center;
+  padding: 6px 4px;
+  line-height: 1;
+}
+
+.history small {
+  display: block;
+  font-size: 20px;
+  color: var(--soft-text);
+  line-height: 1.1;
+}
+
+/* Skills */
+#skill-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 190px));
+  justify-content: space-evenly;
+  gap: 22px 14px;
+  background: var(--panel-dark);
+  border-radius: 12px;
+  padding: 26px 18px 30px;
+}
+
+/* A coloured card with its type down both sides, like the word on a joker */
+.skill {
+  --turn: 0deg;
+  --drop: 0px;
+  transform: translateY(var(--drop)) rotate(var(--turn));
+}
+
+.skill .card-face {
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: var(--pattern), var(--color);
+  border: 5px solid var(--card-paper);
+  border-radius: 12px;
+  box-shadow: 0 8px 0 #0007;
+}
+
+.skill.red {
+  --pattern: repeating-conic-gradient(#0000 0 25%, #0002 0 50%) 0 0 / 32px 32px;
+}
+
+.skill.blue {
+  --pattern: repeating-linear-gradient(135deg, #0000 0 12px, #0002 12px 24px);
+}
+
+.skill.orange {
+  --pattern:
+    linear-gradient(135deg, #0002 25%, #0000 25%) 0 0 / 32px 32px,
+    linear-gradient(225deg, #0002 25%, #0000 25%) 0 0 / 32px 32px;
+}
+
+.skill.green {
+  --pattern: radial-gradient(#0003 30%, #0000 33%) 0 0 / 26px 26px;
+}
+
+/* Each row is fanned out a little, like a hand of cards */
+.skill:nth-child(4n + 1) {
+  --turn: -3deg;
+  --drop: 5px;
+}
+
+.skill:nth-child(4n + 2) {
+  --turn: -1deg;
+}
+
+.skill:nth-child(4n + 3) {
+  --turn: 1deg;
+}
+
+.skill:nth-child(4n) {
+  --turn: 3deg;
+  --drop: 5px;
+}
+
+.skill.shown {
+  transform: translateY(-6px) scale(1.06);
+}
+
+.joker.dragging,
+.skill.dragging {
+  z-index: 4;
+  cursor: grabbing;
+  transform: scale(1.1);
+}
+
+/* The sizes in cqw are percentages of the card's width */
+.skill canvas {
+  width: 56cqw;
+  margin-bottom: 14cqw;
+  image-rendering: pixelated;
+}
+
+.skill-type {
+  position: absolute;
+  top: 5cqw;
+  left: 4cqw;
+  writing-mode: vertical-lr;
+  text-orientation: upright;
+  text-transform: uppercase;
+  font-size: 13cqw;
+  line-height: 1;
+  letter-spacing: -2cqw;
+  text-shadow: 0 2px 0 #0005;
+}
+
+.skill-name + .skill-type {
+  inset: auto 4cqw max(21cqw, 35px) auto;
+  rotate: 180deg;
+}
+
+.skill-name {
+  position: absolute;
+  inset: auto 4cqw 4cqw;
+  font-size: max(18px, 12.5cqw);
+  line-height: 1;
+  color: #26343a;
+  background: var(--card-paper);
+  border-radius: 6px;
+  padding: 2cqw 1cqw 3cqw;
+}
+
+@container (max-width: 150px) {
+  .skill-name {
+    inset-inline: 1cqw;
+    font-size: 17px;
+    white-space: nowrap;
+  }
+}
+
+/* Options */
+#option-list {
+  display: grid;
+  gap: 14px;
+}
+
+#option-list > .button {
+  justify-content: space-between;
+  width: 100%;
+}
+
+#option-list p {
+  font-size: 20px;
+  color: var(--soft-text);
+}
+
+/* Tablets */
+@media (max-width: 820px) {
+  #project-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .joker-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  #project-details.with-pictures {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about-project {
+    max-width: none;
+  }
+  #about-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  #skill-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 20px 14px 24px;
+  }
+  .skill:nth-child(odd) {
+    --turn: -2deg;
+    --drop: 0px;
+  }
+  .skill:nth-child(even) {
+    --turn: 2deg;
+    --drop: 0px;
+  }
+  nav.panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  nav .button,
+  nav .big {
+    font-size: 30px;
+    min-height: 66px;
+  }
+  .joker-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding: 10px;
+  }
+  .joker .card-face {
+    padding: 6px 6px 5px;
+  }
+  .card-back {
+    font-size: 52px;
+  }
+  .joker-name {
+    display: grid;
+    place-items: center;
+    min-height: 2em; /* room for two lines, so every picture is the same height */
+    font-size: 18px;
+    line-height: 0.95;
+  }
+  #scoreboard {
+    padding-inline: 12px;
+  }
+  #actions {
+    gap: 7px;
+  }
+  #actions .button {
+    font-size: 21px;
+    line-height: 0.9;
+    padding: 6px 5px;
+    white-space: normal;
+  }
+  #message {
+    flex-basis: 130px;
+    font-size: 21px;
+  }
+  #score b {
+    min-width: 52px;
+  }
+  .card {
+    aspect-ratio: 5/8;
+  }
+}
+
+/* When Motion is off in Options */
+.no-motion *,
+.no-motion section.page {
+  animation: none !important;
+  transition: none !important;
+}

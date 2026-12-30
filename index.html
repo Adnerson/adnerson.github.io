@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Andy Lam</title>
+    <meta
+      name="claude:search"
+      content="Personal developer portfolio styled like a pixel-art card game main menu, in the spirit of Balatro. A name is dealt as a hand of playing cards that can be picked, dragged and shuffled to spell words and score points, with new letters drawn after each hand. Menu buttons open featured projects, a collection of every project as cards with details on hover, about and skills panels, with GitHub and LinkedIn logo buttons in the corner, over a swirling red and blue background, with original synth music and sound effects that can be muted."
+    />
+    <meta
+      name="description"
+      content="Andy Lam, electrical engineering student at Stony Brook: FPGA firmware, PCB design and RF."
+    />
+    <!-- Asks search engines not to list the site -->
+    <meta name="robots" content="noindex" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Crect x='1' width='10' height='12' rx='1' fill='%23fff'/%3E%3Cpath d='M3 3h2v1h2V3h2v3H8v1H7v1H5V7H4V6H3z' fill='%23f0483e'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="background" aria-hidden="true"></canvas>
+
+    <!-- Corner buttons. js/pages.js and js/options.js fill in the empty ones -->
+    <button id="mute-button" class="button grey"></button>
+    <button id="options-button" class="button grey" data-page="options">Options</button>
+
+    <!-- The menu -->
+    <main id="home" class="page">
+      <button id="profile-button" class="button grey" data-page="about"></button>
+      <h1 class="visually-hidden" id="name"></h1>
+      <p id="tagline"></p>
+      <div
+        id="hand"
+        role="group"
+        aria-label="A hand of cards. Pick cards that spell a word from left to right. Arrow keys move a card."
+      ></div>
+      <div id="scoreboard">
+        <p id="message" aria-live="polite"></p>
+        <div id="score" aria-hidden="true"><b id="chips">0</b><i>X</i><b id="multiplier">0</b></div>
+      </div>
+      <div id="actions" class="hidden">
+        <button id="play" class="button green">Play hand</button>
+        <button id="discard" class="button red">Discard</button>
+        <button id="shuffle" class="button blue">Shuffle</button>
+        <button id="reset" class="button orange">Deal my name</button>
+      </div>
+      <div id="menu">
+        <div id="contact-links"></div>
+        <nav class="panel" aria-label="Main menu">
+          <button class="button blue big" data-page="projects">Projects</button>
+          <button class="button orange" data-page="about">About</button>
+          <button class="button red" data-page="skills">Skills</button>
+          <button class="button green big" data-page="collection">Collection</button>
+        </nav>
+      </div>
+    </main>
+
+    <!-- The other pages. js/pages.js and js/options.js fill in the empty parts -->
+    <section id="projects" class="page" hidden>
+      <div class="panel wide">
+        <h2 tabindex="-1">Featured projects</h2>
+        <div id="project-list"></div>
+        <button id="see-all" class="button green" data-page="collection"></button>
+        <button class="button orange back">Back</button>
+      </div>
+    </section>
+    <section id="collection" class="page" hidden>
+      <div class="panel wide">
+        <h2 tabindex="-1">Everything I've made</h2>
+        <p id="collection-hint" class="hint"></p>
+        <div class="info-area">
+          <div id="collection-list" class="joker-list"></div>
+          <div id="collection-info" class="info-box" role="tooltip" hidden></div>
+        </div>
+        <h3 class="list-title">Secret cards</h3>
+        <p id="secret-hint" class="hint"></p>
+        <div class="info-area">
+          <div id="secret-list" class="joker-list"></div>
+          <div id="secret-info" class="info-box" role="tooltip" hidden></div>
+        </div>
+        <button class="button orange back">Back</button>
+      </div>
+    </section>
+    <section id="project" class="page" hidden>
+      <div class="panel wide">
+        <h2 tabindex="-1" id="project-title"></h2>
+        <div id="project-details"></div>
+        <button class="button orange back">Back</button>
+      </div>
+    </section>
+    <section id="about" class="page" hidden>
+      <div class="panel wide">
+        <h2 tabindex="-1">About</h2>
+        <div id="about-content"></div>
+        <button class="button orange back">Back</button>
+      </div>
+    </section>
+    <section id="skills" class="page" hidden>
+      <div class="panel wide">
+        <h2 tabindex="-1">Skills</h2>
+        <p id="skill-hint" class="hint"></p>
+        <div class="info-area">
+          <div id="skill-list"></div>
+          <div id="skill-info" class="info-box" role="tooltip" hidden></div>
+        </div>
+        <button class="button orange back">Back</button>
+      </div>
+    </section>
+    <section id="options" class="page" hidden>
+      <div class="panel slim">
+        <h2 tabindex="-1">Options</h2>
+        <div id="option-list"></div>
+        <button class="button orange back">Back</button>
+      </div>
+    </section>
+
+    <!-- Says when a secret card is found -->
+    <div role="status"><button id="unlock-notice" class="button" data-page="collection"></button></div>
+
+    <!-- A project picture at full size. js/details.js opens it -->
+    <dialog id="picture-viewer" aria-label="Picture"></dialog>
+
+    <!-- Scan lines over the whole screen -->
+    <div id="crt" aria-hidden="true"></div>
+
+    <!-- The order matters: later scripts use the earlier ones -->
+    <script src="content.js"></script>
+    <script src="js/pixel-art.js"></script>
+    <script src="js/logos.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/sound.js"></script>
+    <script src="js/background.js"></script>
+    <script src="js/pages.js"></script>
+    <script src="js/details.js"></script>
+    <script src="js/info-box.js"></script>
+    <script src="js/drag-cards.js"></script>
+    <script src="js/collection.js"></script>
+    <script src="js/secrets.js"></script>
+    <script src="js/cards.js"></script>
+    <script src="js/skills.js"></script>
+    <script src="js/options.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
