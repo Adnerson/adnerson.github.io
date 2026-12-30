@@ -132,11 +132,13 @@ function playNoise(start, length, volume, fromFrequency, toFrequency) {
 
 // --- Recordings ---
 // Which file each effect plays. Volume is relative to the other effects.
+// A speed below 1 makes the sound lower and slower.
 
 const RECORDINGS = {
   buttonClick: { file: "sounds/button.mp3", volume: 0.6 },
   cancel: { file: "sounds/cancel.mp3", volume: 0.3 },
-  pickCard: { file: "sounds/card1.mp3", volume: 0.6 },
+  pickCard: { file: "sounds/card1.mp3", volume: 0.4 },
+  discardCard: { file: "sounds/card1.mp3", volume: 0.35, speed: 0.7 },
   unpickCard: { file: "sounds/card3.mp3", volume: 0.6 },
   dealCard: { file: "sounds/cardSlide1.mp3", volume: 0.6 },
   throwCard: { file: "sounds/cardSlide2.mp3", volume: 0.6 },
@@ -158,10 +160,10 @@ async function loadRecording(recording) {
 
 Object.values(RECORDINGS).forEach(loadRecording);
 
-function playRecording({ sound, volume }, start, speed) {
+function playRecording({ sound, volume, speed = 1 }, start, pitch) {
   const source = audio.createBufferSource();
   source.buffer = sound;
-  source.playbackRate.value = speed;
+  source.playbackRate.value = speed * pitch;
   const gain = audio.createGain();
   gain.gain.value = volume;
   source.connect(gain).connect(effectsOutput);
@@ -186,6 +188,10 @@ const EFFECTS = {
   pickCard(start) {
     playNote("triangle", 74, start, 0.09, 0.3, { slide: 5 });
     playNoise(start, 0.025, 0.12, 4200, 3000);
+  },
+
+  discardCard(start) {
+    playNote("triangle", 66, start, 0.12, 0.2, { slide: -5 });
   },
 
   unpickCard(start) {
