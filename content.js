@@ -42,6 +42,8 @@ const CONTENT = {
   ],
 
   // Every project is in the Collection. The ones marked featured: true are on the Projects page too.
+  // deck is how a featured project's deck looks there. The patterns are waves, bubbles, checks,
+  // stripes, rings and blocks, drawn in style.css.
   // shortName, rarity and effect are for the Collection page. *Stars* highlight words in effect.
   // Rarities: Common, Uncommon, Rare, Legendary, and Blueprint for unbuilt designs.
   // details, facts and pictures are for the page that opens when a project is picked.
@@ -50,7 +52,7 @@ const CONTENT = {
     {
       id: "clocks",
       featured: true,
-      blind: "Boss blind",
+      deck: { color: "#d93a31", pattern: "waves" },
       color: "red",
       art: "wave",
       title: "Cleaner clocks for a collider",
@@ -75,7 +77,7 @@ const CONTENT = {
     {
       id: "power-boards",
       featured: true,
-      blind: "Big blind",
+      deck: { color: "#0b7fd0", pattern: "bubbles" },
       color: "blue",
       art: "submarine",
       title: "Underwater robot power boards",
@@ -102,7 +104,7 @@ const CONTENT = {
     {
       id: "robot",
       featured: true,
-      blind: "Small blind",
+      deck: { color: "#c96a00", pattern: "checks" },
       color: "orange",
       art: "robot",
       title: "Capture the flag robot",
@@ -127,7 +129,7 @@ const CONTENT = {
     {
       id: "converter",
       featured: true,
-      blind: "Side bet",
+      deck: { color: "#94690a", pattern: "stripes" },
       color: "green",
       art: "bolt",
       title: "48 V to 12 V converter",
@@ -158,7 +160,7 @@ const CONTENT = {
     {
       id: "float",
       featured: true,
-      blind: "Side bet",
+      deck: { color: "#1f7f86", pattern: "rings" },
       color: "green",
       art: "float",
       title: "Profiling float controller",
@@ -189,7 +191,7 @@ const CONTENT = {
     {
       id: "tetris",
       featured: true,
-      blind: "Side bet",
+      deck: { color: "#7d4fc4", pattern: "blocks" },
       color: "green",
       art: "tetromino",
       title: "Tetris soldering kit",
@@ -218,7 +220,6 @@ const CONTENT = {
     },
     {
       id: "music-player",
-      blind: "Next ante",
       color: "blue",
       art: "note",
       title: "Portable music player",
@@ -249,7 +250,6 @@ const CONTENT = {
     },
     {
       id: "telemetry",
-      blind: "Next ante",
       color: "blue",
       art: "antenna",
       title: "Wireless telemetry node",
@@ -280,7 +280,6 @@ const CONTENT = {
     },
     {
       id: "morse",
-      blind: "Next ante",
       color: "blue",
       art: "morse",
       title: "RF Morse workshop kit",
@@ -310,7 +309,6 @@ const CONTENT = {
     },
     {
       id: "keychain",
-      blind: "Next ante",
       color: "blue",
       art: "keychain",
       title: "IEEE light-up keychain",
@@ -341,7 +339,6 @@ const CONTENT = {
     },
     {
       id: "hospify",
-      blind: "Side bet",
       color: "green",
       art: "heart",
       title: "Hospify",
@@ -368,7 +365,6 @@ const CONTENT = {
     },
     {
       id: "login",
-      blind: "Side bet",
       color: "green",
       art: "lock",
       title: "Login system",

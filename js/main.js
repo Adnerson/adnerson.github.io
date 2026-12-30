@@ -13,6 +13,7 @@ document.addEventListener(
 );
 
 renderContent();
+setUpDecks();
 setUpCollection();
 setUpSecrets();
 setUpSkills();

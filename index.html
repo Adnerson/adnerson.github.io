@@ -62,9 +62,16 @@
 
     <!-- The other pages. js/pages.js and js/options.js fill in the empty parts -->
     <section id="projects" class="page" hidden>
-      <div class="panel wide">
+      <div class="panel medium">
         <h2 tabindex="-1">Featured projects</h2>
-        <div id="project-list"></div>
+        <div id="deck-picker">
+          <button id="previous-deck" class="button red" aria-label="Previous project">&lt;</button>
+          <div id="deck-list"></div>
+          <div id="deck-pips"></div>
+          <button id="next-deck" class="button red" aria-label="Next project">&gt;</button>
+        </div>
+        <p id="deck-status" class="visually-hidden" role="status"></p>
+        <button id="open-deck" class="button blue details-button">Open project</button>
         <button id="see-all" class="button green" data-page="collection"></button>
         <button class="button orange back">Back</button>
       </div>
@@ -139,6 +146,7 @@
     <script src="js/details.js"></script>
     <script src="js/info-box.js"></script>
     <script src="js/drag-cards.js"></script>
+    <script src="js/decks.js"></script>
     <script src="js/collection.js"></script>
     <script src="js/secrets.js"></script>
     <script src="js/cards.js"></script>

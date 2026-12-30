@@ -22,23 +22,6 @@ function linkRow(links, color) {
   return `<div class="button-row">${renderList(links, ([label, url]) => linkButton(label, url, color))}</div>`;
 }
 
-function renderProject(project) {
-  const reward = project.reward ? `<div class="reward">${escapeHtml(project.reward)}</div>` : "";
-  return `
-    <article class="project ${project.color}">
-      <b>${escapeHtml(project.blind)}</b>
-      <h3>${escapeHtml(project.title)}</h3>
-      <div class="poker-chip">${pixelArt(project.art)}</div>
-      <p>${escapeHtml(project.text)}</p>
-      <ul class="tags">${renderList(project.tags, (tag) => `<li>${escapeHtml(tag)}</li>`)}</ul>
-      ${reward}
-      <div class="button-row">
-        <button class="button ${project.color} details-button" data-project="${escapeHtml(project.id)}"
-          aria-label="Details about ${escapeHtml(project.title)}">Details</button>
-      </div>
-    </article>`;
-}
-
 // Used for both Experience and Education
 function renderHistory(title, entries) {
   if (!entries.length) return "";
@@ -79,8 +62,6 @@ function renderContact() {
 function renderContent() {
   document.getElementById("name").textContent = CONTENT.name;
   document.getElementById("tagline").textContent = CONTENT.tagline;
-  const featured = CONTENT.projects.filter((project) => project.featured);
-  document.getElementById("project-list").innerHTML = renderList(featured, renderProject);
   document.getElementById("see-all").textContent = `See all ${CONTENT.projects.length} projects`;
   document.getElementById("about-content").innerHTML = renderAbout();
   document.getElementById("contact-links").innerHTML = renderContact();
