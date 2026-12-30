@@ -138,7 +138,6 @@ const RECORDINGS = {
   cancel: { file: "sounds/cancel.mp3", volume: 0.3 },
   pickCard: { file: "sounds/card1.mp3", volume: 0.6 },
   unpickCard: { file: "sounds/card3.mp3", volume: 1 },
-  moveCard: { file: "sounds/cardSlide2.mp3", volume: 0.6 },
   dealCard: { file: "sounds/cardSlide1.mp3", volume: 0.6 },
   throwCard: { file: "sounds/cardSlide2.mp3", volume: 0.6 },
   shuffleCards: { file: "sounds/cardFan2.mp3", volume: 1 },
