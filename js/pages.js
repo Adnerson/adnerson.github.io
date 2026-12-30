@@ -146,5 +146,6 @@ document.addEventListener("click", (event) => {
 addEventListener("keydown", (event) => {
   if (event.key !== "Escape" || document.getElementById("home").hidden === false) return;
   if (document.getElementById("picture-viewer").open) return; // Escape only closes the picture
+  playEffect("cancel");
   goBack();
 });

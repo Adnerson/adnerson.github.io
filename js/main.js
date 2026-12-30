@@ -7,7 +7,8 @@ document.addEventListener(
   "click",
   (event) => {
     startAudio();
-    if (event.target.closest(".button, #contact-links a")) playEffect("buttonClick");
+    if (event.target.closest(".back, #picture-viewer")) playEffect("cancel");
+    else if (event.target.closest(".button, #contact-links a")) playEffect("buttonClick");
   },
   true,
 );

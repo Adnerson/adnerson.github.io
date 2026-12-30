@@ -1,6 +1,6 @@
 // Background music and sound effects.
 //
-// The music is the MP3 named in content.js. The card and chip sounds are the
+// The music is the MP3 named in content.js. The button, card and chip sounds are the
 // recordings in sounds/. The other effects are short notes and bursts of noise
 // made with the Web Audio API, which also stand in for a recording that can't load.
 
@@ -134,6 +134,8 @@ function playNoise(start, length, volume, fromFrequency, toFrequency) {
 // Which file each effect plays. Volume is relative to the other effects.
 
 const RECORDINGS = {
+  buttonClick: { file: "sounds/button.mp3", volume: 0.6 },
+  cancel: { file: "sounds/cancel.mp3", volume: 0.3 },
   pickCard: { file: "sounds/card1.mp3", volume: 0.6 },
   unpickCard: { file: "sounds/card3.mp3", volume: 1 },
   moveCard: { file: "sounds/cardSlide2.mp3", volume: 0.6 },
@@ -176,6 +178,10 @@ const EFFECTS = {
   buttonClick(start) {
     playNote("square", 64, start, 0.07, 0.13, { slide: -12, cutoff: 1800 });
     playNoise(start, 0.02, 0.2, 3200, 1800);
+  },
+
+  cancel(start) {
+    playNote("square", 57, start, 0.09, 0.13, { slide: -12, cutoff: 1400 });
   },
 
   pickCard(start) {
