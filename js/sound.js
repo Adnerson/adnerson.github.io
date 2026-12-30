@@ -140,7 +140,8 @@ const RECORDINGS = {
   pickCard: { file: "sounds/card1.mp3", volume: 0.4 },
   unpickCard: { file: "sounds/card1.mp3", volume: 0.35, speed: 0.7 },
   discardCard: { file: "sounds/card1.mp3", volume: 0.35, speed: 0.7 },
-  dealCard: { file: "sounds/cardSlide1.mp3", volume: 0.6 },
+  dealCard: { file: "sounds/card1.mp3", volume: 0.4 },
+  changeDeck: { file: "sounds/cardSlide1.mp3", volume: 0.6 },
   throwCard: { file: "sounds/cardSlide2.mp3", volume: 0.6 },
   shuffleCards: { file: "sounds/cardFan2.mp3", volume: 1 },
   scoreCard: { file: "sounds/chips1.mp3", volume: 0.8 },
@@ -209,6 +210,10 @@ const EFFECTS = {
 
   shuffleCards(start) {
     for (let i = 0; i < 5; i++) EFFECTS.moveCard(start + i * 0.045);
+  },
+
+  changeDeck(start) {
+    EFFECTS.dealCard(start);
   },
 
   throwCard(start) {

@@ -50,7 +50,7 @@ function showDeck(index) {
 
 function changeDeck(index) {
   showDeck(index);
-  playEffect("dealCard");
+  playEffect("changeDeck");
   document.getElementById("deck-status").textContent =
     `${featuredProjects[currentDeck].title}, ${currentDeck + 1} of ${featuredProjects.length}`;
 }
