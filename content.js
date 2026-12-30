@@ -496,8 +496,9 @@ const CONTENT = {
     },
   ],
 
-  // Background music. Replace music.mp3 to change the track; volume goes from 0 to 1
-  music: { file: "music.mp3", volume: 0.4 },
+  // Background music. Replace music.mp3 to change the track; volume goes from 0 to 1.
+  // start skips silence at the beginning of the track, in seconds
+  music: { file: "music.mp3", volume: 0.4, start: 0.95 },
 
   // Music links shown in Options: [label, address]
   listen: [

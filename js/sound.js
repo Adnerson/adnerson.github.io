@@ -7,16 +7,21 @@ const EFFECTS_VOLUME = 0.35;
 
 const music = new Audio();
 music.loop = true;
-music.preload = "none";
+music.preload = settings.music ? "auto" : "none"; // download it early, so it can start at once
 music.volume = CONTENT.music.volume;
 music.src = CONTENT.music.file;
+
+// Skip any silence at the start of the track
+music.addEventListener("loadedmetadata", () => (music.currentTime = CONTENT.music.start ?? 0), {
+  once: true,
+});
 
 let audio = null; // the AudioContext, created on the visitor's first click
 let effectsOutput = null; // every effect plays through this volume control
 let noiseBuffer = null; // half a second of static, used for clicks and swishes
 
-// Browsers block sound until the visitor clicks or presses a key,
-// so main.js calls this from those events.
+// Effects need a click or key press first, and most browsers block the music
+// until then too, so main.js calls this from those events.
 function startAudio() {
   if (audio) {
     if (audio.state === "suspended" && !document.hidden) audio.resume();
@@ -45,13 +50,13 @@ function startAudio() {
 
 // Makes the music and effects match the current settings.
 function updateSound() {
-  if (!audio) return;
-
-  const volume = settings.effects ? EFFECTS_VOLUME : 0;
-  effectsOutput.gain.setTargetAtTime(volume, audio.currentTime, 0.02);
+  if (audio) {
+    const volume = settings.effects ? EFFECTS_VOLUME : 0;
+    effectsOutput.gain.setTargetAtTime(volume, audio.currentTime, 0.02);
+  }
 
   if (settings.music && !document.hidden) {
-    music.play().catch(() => {}); // stay silent if the file is missing
+    music.play().catch(() => {}); // stay silent if the browser blocks it or the file is missing
   } else {
     music.pause();
   }
@@ -59,11 +64,10 @@ function updateSound() {
 
 // Pause everything while the tab is in the background
 document.addEventListener("visibilitychange", () => {
-  if (!audio) return;
   if (document.hidden) {
-    audio.suspend();
+    audio?.suspend();
   } else {
-    audio.resume();
+    audio?.resume();
   }
   updateSound();
 });
