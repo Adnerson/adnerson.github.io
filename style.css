@@ -319,16 +319,26 @@ h3 {
   background: var(--card-paper);
   box-shadow:
     inset 0 0 0 max(2px, calc(var(--card-width) * 0.025)) #c9d3d6,
-    0 calc(var(--card-width) * 0.07) 0 #0005;
+    0 calc(var(--card-width) * 0.07 * var(--shadow, 1)) 0 #0005;
   animation: bob 3.6s ease-in-out infinite;
   animation-delay: calc(var(--index) * -0.45s);
 }
 
-/* Tilting cards. js/tilt.js sets the two angles while the mouse is over a card. */
+/* Tilting cards. js/tilt.js sets the angles and the shadow while the mouse is over a card. */
 .card > span,
 .card-face {
   transform: perspective(420px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-  transition: transform 0.14s ease-out;
+  transition:
+    transform 0.14s ease-out,
+    scale 0.14s ease-out,
+    box-shadow 0.14s ease-out;
+}
+
+/* Collection and Skills cards already grow when their info box shows */
+@media (hover: hover) {
+  .card:hover > span {
+    scale: 1.08;
+  }
 }
 
 @keyframes bob {
@@ -871,7 +881,7 @@ nav .big {
   border-radius: 10px;
   box-shadow:
     inset 0 0 0 3px #c9d3d6,
-    0 6px 0 #0006;
+    0 calc(6px * var(--shadow, 1)) 0 #0006;
   padding: 9px 9px 7px;
 }
 
@@ -1250,7 +1260,7 @@ nav .button {
   background: var(--pattern), var(--color);
   border: 5px solid var(--card-paper);
   border-radius: 12px;
-  box-shadow: 0 8px 0 #0007;
+  box-shadow: 0 calc(8px * var(--shadow, 1)) 0 #0007;
 }
 
 .skill.red {
