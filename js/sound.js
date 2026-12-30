@@ -139,6 +139,7 @@ const RECORDINGS = {
   cancel: { file: "sounds/cancel.mp3", volume: 0.3 },
   pickCard: { file: "sounds/card1.mp3", volume: 0.4 },
   unpickCard: { file: "sounds/card1.mp3", volume: 0.35, speed: 0.7 },
+  discardCard: { file: "sounds/card1.mp3", volume: 0.35, speed: 0.7 },
   dealCard: { file: "sounds/cardSlide1.mp3", volume: 0.6 },
   throwCard: { file: "sounds/cardSlide2.mp3", volume: 0.6 },
   shuffleCards: { file: "sounds/cardFan2.mp3", volume: 1 },
@@ -187,6 +188,10 @@ const EFFECTS = {
   pickCard(start) {
     playNote("triangle", 74, start, 0.09, 0.3, { slide: 5 });
     playNoise(start, 0.025, 0.12, 4200, 3000);
+  },
+
+  discardCard(start) {
+    playNote("triangle", 66, start, 0.12, 0.2, { slide: -5 });
   },
 
   unpickCard(start) {

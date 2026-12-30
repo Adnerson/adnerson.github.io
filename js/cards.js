@@ -238,8 +238,10 @@ function flyIn(card, i) {
   );
 }
 
-async function flyOut(cards, destination) {
-  cards.forEach((_, i) => playEffect("throwCard", { delay: i * 0.05 }));
+async function flyOut(cards, destination, effect) {
+  // Discarded cards wait a moment, so the button's click is heard on its own first
+  const wait = effect === "discardCard" ? 0.12 : 0;
+  cards.forEach((_, i) => playEffect(effect, { delay: wait + i * 0.05 }));
   if (!settings.motion) return;
 
   cards.forEach((card, i) => {
@@ -280,9 +282,9 @@ function reorder(changeOrder, draggedCard) {
 // --- Buttons ---
 
 // Throws the picked cards away and deals new ones into the same places
-async function replacePickedCards(destination, message) {
+async function replacePickedCards(destination, message, effect) {
   const oldCards = pickedLeftToRight();
-  await flyOut(oldCards, destination);
+  await flyOut(oldCards, destination, effect);
 
   const newCards = oldCards.map((oldCard) => {
     const newCard = drawReplacement(oldCard);
@@ -362,14 +364,15 @@ playButton.addEventListener("click", async () => {
   unlockSecret(hand.name.replaceAll('"', ""));
 
   await pause(800);
-  await replacePickedCards("0 -70vh", message);
+  await replacePickedCards("0 -70vh", message, "throwCard");
 });
 
 discardButton.addEventListener("click", () => {
   if (isBusy || !pickedCards.length) return;
   lockHand();
   const count = pickedCards.length;
-  replacePickedCards("-60vw 50vh", count === 1 ? "Discarded 1 card" : `Discarded ${count} cards`);
+  const message = count === 1 ? "Discarded 1 card" : `Discarded ${count} cards`;
+  replacePickedCards("-60vw 50vh", message, "discardCard");
 });
 
 shuffleButton.addEventListener("click", () => {
