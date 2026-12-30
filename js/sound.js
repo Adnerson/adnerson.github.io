@@ -1,7 +1,8 @@
 // Background music and sound effects.
 //
-// The music is the MP3 named in content.js. The effects are short notes and
-// bursts of noise made with the Web Audio API, so they need no files.
+// The music is the MP3 named in content.js. The card and chip sounds are the
+// recordings in sounds/. The other effects are short notes and bursts of noise
+// made with the Web Audio API, which also stand in for a recording that can't load.
 
 const EFFECTS_VOLUME = 0.35;
 
@@ -129,7 +130,44 @@ function playNoise(start, length, volume, fromFrequency, toFrequency) {
   source.start(start, Math.random() * 0.2, length);
 }
 
-// --- The effects ---
+// --- Recordings ---
+// Which file each effect plays. Volume is relative to the other effects.
+
+const RECORDINGS = {
+  pickCard: { file: "sounds/card1.mp3", volume: 0.6 },
+  unpickCard: { file: "sounds/card3.mp3", volume: 1 },
+  moveCard: { file: "sounds/cardSlide2.mp3", volume: 0.6 },
+  dealCard: { file: "sounds/cardSlide1.mp3", volume: 0.6 },
+  throwCard: { file: "sounds/cardSlide2.mp3", volume: 0.6 },
+  shuffleCards: { file: "sounds/cardFan2.mp3", volume: 1 },
+  scoreCard: { file: "sounds/chips1.mp3", volume: 2.5 },
+  handTotal: { file: "sounds/chips2.mp3", volume: 1 },
+};
+
+// Loads the recordings as the page opens, so they are ready for the first click
+async function loadRecording(recording) {
+  try {
+    const response = await fetch(recording.file);
+    const decoder = new OfflineAudioContext(1, 1, 44100);
+    recording.sound = await decoder.decodeAudioData(await response.arrayBuffer());
+  } catch {
+    // Browsers block this when index.html is opened as a file. EFFECTS covers for it.
+  }
+}
+
+Object.values(RECORDINGS).forEach(loadRecording);
+
+function playRecording({ sound, volume }, start, speed) {
+  const source = audio.createBufferSource();
+  source.buffer = sound;
+  source.playbackRate.value = speed;
+  const gain = audio.createGain();
+  gain.gain.value = volume;
+  source.connect(gain).connect(effectsOutput);
+  source.start(start);
+}
+
+// --- The effects made in code ---
 
 // Each scoring card plays a step higher than the one before it
 const SCORE_STEPS = [0, 2, 4, 7, 9, 12, 14, 16, 19];
@@ -156,6 +194,10 @@ const EFFECTS = {
   dealCard(start) {
     playNoise(start, 0.13, 0.26, 900, 3800);
     playNote("sine", 50, start + 0.1, 0.06, 0.22, { slide: -8 });
+  },
+
+  shuffleCards(start) {
+    for (let i = 0; i < 5; i++) EFFECTS.moveCard(start + i * 0.045);
   },
 
   throwCard(start) {
@@ -197,5 +239,11 @@ const EFFECTS = {
 // position is only used by scoreCard.
 function playEffect(name, { delay = 0, position = 0 } = {}) {
   if (!audio || audio.state !== "running" || !settings.effects) return;
-  EFFECTS[name](audio.currentTime + 0.005 + delay, position);
+  const start = audio.currentTime + 0.005 + delay;
+  const recording = RECORDINGS[name];
+  if (recording?.sound) {
+    playRecording(recording, start, 1 + position * 0.08); // each scoring card sounds a little higher
+  } else {
+    EFFECTS[name](start, position);
+  }
 }

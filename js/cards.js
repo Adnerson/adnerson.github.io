@@ -22,6 +22,7 @@ const handElement = document.getElementById("hand");
 const messageElement = document.getElementById("message");
 const chipsElement = document.getElementById("chips");
 const multiplierElement = document.getElementById("multiplier");
+const COUNT_TIME = 200; // milliseconds for the chips to count up after each card
 const actionsElement = document.getElementById("actions");
 const playButton = document.getElementById("play");
 const discardButton = document.getElementById("discard");
@@ -298,6 +299,30 @@ async function replacePickedCards(destination, message) {
   newCards[0].focus({ preventScroll: true });
 }
 
+// Makes a number in the score box jump
+function pop(element) {
+  if (!settings.motion) return;
+  element.animate([{}, { scale: 1.35, rotate: "-6deg", filter: "brightness(1.35)", offset: 0.3 }, {}], {
+    duration: 260,
+    easing: "ease-out",
+  });
+}
+
+// Runs a number up to its new value
+function countUp(element, from, to) {
+  if (!settings.motion) {
+    element.textContent = to;
+    return;
+  }
+  const began = performance.now();
+  const step = (now) => {
+    const progress = Math.min(Math.max(now - began, 0) / COUNT_TIME, 1);
+    element.textContent = Math.round(from + (to - from) * progress);
+    if (progress < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
 // Stops the hand from being changed until replacePickedCards() has finished
 function lockHand() {
   isBusy = true;
@@ -314,8 +339,9 @@ playButton.addEventListener("click", async () => {
   let chips = hand.chips;
   for (const [i, card] of hand.scoringCards.entries()) {
     playEffect("scoreCard", { position: i, delay: settings.motion ? 0 : i * 0.1 });
+    countUp(chipsElement, chips, chips + cardChips(card));
+    pop(chipsElement);
     chips += cardChips(card);
-    chipsElement.textContent = chips;
     card.classList.add("scoring");
     await pause(300);
     card.classList.remove("scoring");
@@ -329,9 +355,10 @@ playButton.addEventListener("click", async () => {
     message += ", a new best!";
   }
   messageElement.textContent = message;
-  playEffect(isNewBest ? "newBest" : "handTotal", {
-    delay: settings.motion ? 0.05 : hand.scoringCards.length * 0.1,
-  });
+  pop(multiplierElement);
+  const delay = settings.motion ? 0.05 : hand.scoringCards.length * 0.1;
+  playEffect("handTotal", { delay });
+  if (isNewBest) playEffect("newBest", { delay });
   unlockSecret(hand.name.replaceAll('"', ""));
 
   await pause(800);
@@ -347,9 +374,7 @@ discardButton.addEventListener("click", () => {
 
 shuffleButton.addEventListener("click", () => {
   if (isBusy) return;
-  for (let i = 1; i <= 5; i++) {
-    playEffect("moveCard", { delay: i * 0.045 });
-  }
+  playEffect("shuffleCards");
 
   const oldOrder = spell(cardsInHand());
   reorder(() => {
