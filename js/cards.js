@@ -456,6 +456,7 @@ handElement.addEventListener("pointerdown", (event) => {
     startX: event.clientX,
     startY: event.clientY,
     startLeft: card.offsetLeft,
+    lastX: event.clientX,
   };
 });
 
@@ -477,18 +478,21 @@ addEventListener("pointermove", (event) => {
     card.setPointerCapture(event.pointerId);
   }
 
-  // Swap places with each neighbour the card has moved more than halfway past
+  // Swap places with each neighbour the card has moved more than halfway towards
   const left = drag.startLeft + movedX;
   const isPastPrevious = (card) => {
     const previous = card.previousElementSibling;
-    return previous && left < previous.offsetLeft + previous.offsetWidth / 2;
+    return previous && left < (previous.offsetLeft + card.offsetLeft) / 2;
   };
   const isPastNext = (card) => {
     const next = card.nextElementSibling;
-    return next && left > next.offsetLeft - next.offsetWidth / 2;
+    return next && left > (next.offsetLeft + card.offsetLeft) / 2;
   };
-  while (isPastPrevious(card)) moveLeft(card, card);
-  while (isPastNext(card)) moveRight(card, card);
+  const isMovingLeft = event.clientX < drag.lastX;
+  const isMovingRight = event.clientX > drag.lastX;
+  drag.lastX = event.clientX;
+  while (isMovingLeft && isPastPrevious(card)) moveLeft(card, card);
+  while (isMovingRight && isPastNext(card)) moveRight(card, card);
 
   card.style.translate = `${left - card.offsetLeft}px ${movedY}px`;
 });
