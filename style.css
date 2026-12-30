@@ -263,8 +263,7 @@ h3 {
   justify-content: center;
   width: 100%;
   padding: 14px 0 10px;
-  --overlap: 0.2; /* how much of a card the next one covers */
-  --card-width: min(124px, calc((100vw - 40px) / (var(--card-count) * (1 - var(--overlap)) + 0.6)));
+  --card-width: min(124px, calc((100vw - 40px) / (var(--card-count) + 0.3) * 1.03));
 }
 
 .card {
@@ -272,7 +271,7 @@ h3 {
   flex: none;
   width: var(--card-width);
   aspect-ratio: 5/7;
-  margin-inline: calc(var(--card-width) * var(--overlap) / -2);
+  margin-inline: calc(var(--card-width) * -0.02);
   border: 0;
   padding: 0;
   background: none;
@@ -295,7 +294,7 @@ h3 {
 }
 
 .card.name-gap {
-  margin-left: calc(var(--card-width) * 0.2);
+  margin-left: calc(var(--card-width) * 0.3);
 }
 
 .card:hover {
