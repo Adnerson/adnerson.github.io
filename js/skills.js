@@ -44,4 +44,5 @@ function setUpSkills() {
     renderSkillInfo(CONTENT.skills[card.dataset.skill]),
   );
   makeDraggable(list, hideInfo);
+  makeTiltable(list);
 }

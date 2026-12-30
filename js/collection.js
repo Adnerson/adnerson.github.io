@@ -36,4 +36,5 @@ function setUpCollection() {
     (card) => openProject(card.dataset.project),
   );
   makeDraggable(list, hideInfo);
+  makeTiltable(list);
 }

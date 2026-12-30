@@ -104,6 +104,7 @@ function setUpSecrets() {
     renderSecretInfo(CONTENT.secrets[card.dataset.secret]),
   );
   makeDraggable(secretList, hideInfo);
+  makeTiltable(secretList);
 
   // The notice goes straight to the secret cards, which are below the projects
   unlockNotice.addEventListener("click", () => {

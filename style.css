@@ -262,7 +262,6 @@ h3 {
   display: flex;
   justify-content: center;
   width: 100%;
-  perspective: 900px;
   padding: 14px 0 10px;
   --card-width: min(124px, calc((100vw - 40px) / (var(--card-count) + 0.3) * 1.03));
 }
@@ -321,9 +320,15 @@ h3 {
   box-shadow:
     inset 0 0 0 max(2px, calc(var(--card-width) * 0.025)) #c9d3d6,
     0 calc(var(--card-width) * 0.07) 0 #0005;
-  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
   animation: bob 3.6s ease-in-out infinite;
   animation-delay: calc(var(--index) * -0.45s);
+}
+
+/* Tilting cards. js/tilt.js sets the two angles while the mouse is over a card. */
+.card > span,
+.card-face {
+  transform: perspective(420px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.14s ease-out;
 }
 
 @keyframes bob {
@@ -586,6 +591,7 @@ nav .big {
 
 /* The stacked shadows are the edges of the cards underneath */
 .deck {
+  --art-size: 96px; /* a multiple of 12, so each pixel of the art is a whole size */
   aspect-ratio: 5/7;
   padding: 9px;
   margin-bottom: 18px;
@@ -601,8 +607,9 @@ nav .big {
   cursor: pointer;
 }
 
-.deck:hover {
-  filter: brightness(1.07);
+/* Not a filter, because that redraws the deck and nudges its pixel art */
+.deck:hover .deck-back {
+  box-shadow: inset 0 0 0 4px #fffc;
 }
 
 .deck-back {
@@ -617,7 +624,7 @@ nav .big {
 .deck-back span {
   display: grid;
   place-items: center;
-  width: 62%;
+  width: calc(var(--art-size) * 1.25);
   aspect-ratio: 1;
   border-radius: 14px;
   background: var(--panel-dark);
@@ -625,7 +632,7 @@ nav .big {
 }
 
 .deck-back canvas {
-  width: 74%;
+  width: var(--art-size);
   image-rendering: pixelated;
 }
 
@@ -1359,6 +1366,9 @@ nav .button {
   .deck-slide {
     grid-template-columns: 140px minmax(0, 1fr);
     gap: 16px;
+  }
+  .deck {
+    --art-size: 60px;
   }
   .joker-list {
     grid-template-columns: repeat(4, minmax(0, 1fr));

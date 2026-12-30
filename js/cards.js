@@ -515,30 +515,4 @@ for (const eventName of ["pointerup", "pointercancel"]) {
   });
 }
 
-// --- Tilting cards towards the mouse ---
-
-function resetTilt(card) {
-  card.style.removeProperty("--tilt-x");
-  card.style.removeProperty("--tilt-y");
-}
-
-handElement.addEventListener("pointermove", (event) => {
-  const card = event.target.closest(".card");
-  if (!card || event.pointerType === "touch" || !settings.motion) return;
-  if (hasDragged) {
-    resetTilt(card);
-    return;
-  }
-
-  // How far the mouse is from the middle of the card, from -0.5 to 0.5
-  const box = card.getBoundingClientRect();
-  const x = (event.clientX - box.left) / box.width - 0.5;
-  const y = (event.clientY - box.top) / box.height - 0.5;
-  card.style.setProperty("--tilt-x", `${-y * 26}deg`);
-  card.style.setProperty("--tilt-y", `${x * 34}deg`);
-});
-
-handElement.addEventListener("pointerout", (event) => {
-  const card = event.target.closest(".card");
-  if (card && !card.contains(event.relatedTarget)) resetTilt(card);
-});
+makeTiltable(handElement);
