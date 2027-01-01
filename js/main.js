@@ -18,6 +18,8 @@ setUpDecks();
 setUpCollection();
 setUpSecrets();
 setUpSkills();
+setUpStats();
+setUpGraphs();
 renderOptions();
 applySettings();
 showCurrentPage();

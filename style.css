@@ -202,6 +202,10 @@ h3 {
   --color: #4b5c62;
 }
 
+.purple {
+  --color: #7d4fc4;
+}
+
 .back,
 #see-all {
   width: 100%;
@@ -834,6 +838,272 @@ nav .big {
   animation-delay: calc(var(--index) * -0.45s);
 }
 
+/* The Collection menu */
+.collection-menu {
+  width: min(680px, 100%);
+}
+
+.collection-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.collection-buttons > div {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.collection-buttons .button {
+  position: relative;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 74px;
+  font-size: 32px;
+}
+
+.collection-buttons .tall {
+  min-height: 112px;
+  font-size: 38px;
+}
+
+.collection-buttons small {
+  font-size: 22px;
+}
+
+/* A dark box with its name up the side */
+.button-group {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 14px 8px;
+  padding: 14px 14px 18px 6px;
+  background: var(--panel-dark);
+  border-radius: 12px;
+}
+
+.button-group span {
+  grid-row: 1 / 3;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  line-height: 34px;
+  color: var(--soft-text);
+}
+
+/* Stats */
+.stat-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.stat-columns dl {
+  display: grid;
+  gap: 10px;
+}
+
+#progress-list {
+  padding: 10px;
+  margin-bottom: 14px;
+  background: var(--panel-dark);
+  border-radius: 12px;
+}
+
+.stat-columns .button {
+  width: 100%;
+  min-height: 62px;
+  font-size: 32px;
+}
+
+.stat {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: 56px;
+  background: #6f8187;
+  border: 3px solid #6f8187;
+  border-radius: 10px;
+  box-shadow: 0 4px 0 #0005;
+  text-align: center;
+  line-height: 1;
+}
+
+.stat dt {
+  padding-inline: 6px;
+  font-size: 24px;
+  text-shadow: 0 2px 0 #0007;
+}
+
+.stat dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 4px;
+  background: #141c1f;
+  border-radius: 8px;
+  color: #ffb13d;
+  font-size: 30px;
+}
+
+.stat small {
+  color: var(--soft-text);
+  font-size: 20px;
+}
+
+/* The first stat is the best hand, and the first bar is the overall progress */
+#stat-list .stat:first-child dd {
+  color: #ff6a5f;
+  font-size: 38px;
+}
+
+#progress-list .stat:first-child {
+  background: none;
+  border-color: #0000;
+  box-shadow: none;
+}
+
+.stat .progress {
+  color: #fff;
+  background: linear-gradient(#0b6db3 0 0) 0 / var(--percent) no-repeat #141c1f;
+}
+
+/* Card stats */
+#graph-tabs {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  margin-top: 30px;
+}
+
+#graph-tabs .button {
+  position: relative;
+  padding-inline: 4px;
+}
+
+/* The arrow above the graph on screen */
+#graph-tabs [aria-pressed="true"]::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 6px);
+  border: 11px solid #0000;
+  border-top: 15px solid #ff5d52;
+  border-bottom: 0;
+}
+
+#graph {
+  margin-top: 20px;
+  padding: 14px;
+  background: var(--panel-dark);
+  border-radius: 12px;
+}
+
+#graph-legend {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+#graph-legend:not(.empty)::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  border-radius: 3px;
+  background: #ffb13d;
+}
+
+#graph-bars {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  height: 380px;
+  padding: 0;
+  list-style: none;
+}
+
+#graph-bars li {
+  flex: 0 1 96px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 2px;
+  background: #2a373c;
+  border-radius: 8px;
+}
+
+.bar-card {
+  flex: none;
+  width: min(100%, 78px);
+  aspect-ratio: 5/7;
+}
+
+.bar-card .card-face {
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  background: var(--card-paper);
+  border-radius: 7px;
+  box-shadow:
+    inset 0 0 0 2px #c9d3d6,
+    0 4px 0 #0006;
+}
+
+.bar-card canvas {
+  width: 70%;
+  image-rendering: pixelated;
+}
+
+/* Longer words get smaller letters, so they fit the card */
+.bar-card b {
+  font-weight: 400;
+  font-size: min(84cqw, calc(185cqw / var(--length)));
+  line-height: 1;
+  color: #26343a;
+}
+
+.bar-count {
+  flex: none;
+  color: #ffb13d;
+  font-size: 26px;
+  line-height: 1;
+}
+
+/* A bar gets its share of the 165 pixels that the tallest one has */
+.bar {
+  flex: none;
+  width: 62%;
+  height: calc(165px * var(--share));
+  background: #6f8f99;
+  border-radius: 4px 4px 0 0;
+  animation: grow 0.45s cubic-bezier(0.2, 1, 0.4, 1);
+}
+
+@keyframes grow {
+  from {
+    height: 0;
+  }
+}
+
+.bar-label {
+  flex: none;
+  height: 38px;
+  font-size: 19px;
+  line-height: 1;
+  text-align: center;
+}
+
+.bar-label::first-letter {
+  text-transform: uppercase;
+}
+
 /* Collection */
 .info-area {
   position: relative;
@@ -915,11 +1185,6 @@ nav .big {
 }
 
 /* Secret cards */
-.list-title {
-  text-align: center;
-  margin: 24px 0 14px;
-}
-
 .card-back {
   flex: 1;
   display: grid;
@@ -947,8 +1212,10 @@ nav .button {
   border: 3px solid #dfe8e8;
   border-radius: 50%;
   background: #d93a31;
+  display: grid;
+  place-items: center;
   font-size: 26px;
-  line-height: 27px;
+  line-height: 1;
 }
 
 #unlock-notice {
@@ -1383,6 +1650,15 @@ nav .button {
   .joker-list {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+  .stat-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #graph-bars li:nth-child(n + 9) {
+    display: none;
+  }
+  .bar-label {
+    font-size: 17px;
+  }
   #project-details.with-pictures {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1472,6 +1748,42 @@ nav .button {
     min-height: 2em; /* room for two lines, so every picture is the same height */
     font-size: 18px;
     line-height: 0.95;
+  }
+  .collection-buttons {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stat dt {
+    font-size: 22px;
+  }
+  .stat dd {
+    font-size: 26px;
+  }
+  #graph-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 0;
+  }
+  /* There's no room for the arrow between two rows, so the button lights up */
+  #graph-tabs [aria-pressed="true"] {
+    --color: #c96f00;
+  }
+  #graph-tabs [aria-pressed="true"]::before {
+    content: none;
+  }
+  #graph {
+    padding: 12px 8px;
+  }
+  #graph-bars {
+    gap: 5px;
+    height: 360px;
+  }
+  #graph-bars li:nth-child(n + 6) {
+    display: none;
+  }
+  .bar-card {
+    width: min(100%, 54px);
+  }
+  .bar-label {
+    font-size: 16px;
   }
   #scoreboard {
     padding-inline: 12px;

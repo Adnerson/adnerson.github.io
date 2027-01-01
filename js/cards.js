@@ -361,6 +361,7 @@ playButton.addEventListener("click", async () => {
   const delay = settings.motion ? 0.05 : hand.scoringCards.length * 0.1;
   playEffect("handTotal", { delay });
   if (isNewBest) playEffect("newBest", { delay });
+  recordHand(hand, pickedLeftToRight());
   unlockSecret(hand.name.replaceAll('"', ""));
 
   await pause(800);
@@ -371,6 +372,7 @@ discardButton.addEventListener("click", () => {
   if (isBusy || !pickedCards.length) return;
   lockHand();
   const count = pickedCards.length;
+  recordDiscard(count);
   const message = count === 1 ? "Discarded 1 card" : `Discarded ${count} cards`;
   replacePickedCards("-60vw 50vh", message, "discardCard");
 });

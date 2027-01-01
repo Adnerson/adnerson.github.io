@@ -1,5 +1,5 @@
 // Fills the page with the text from content.js, and switches between
-// the menu and the Projects, Collection, About, Skills and Options pages.
+// the menu and all the other pages.
 
 // --- Building the HTML ---
 
@@ -79,19 +79,35 @@ function renderContent() {
 // One project's own page is #project/ and then its id.
 
 let lastMenuButton = null; // gets the focus back when the visitor returns to the menu
-let lastList = "collection"; // where Back goes from a project: "projects" or "collection"
+let currentPage = "home"; // the id of the page on screen
 let lastProject = null; // the project whose page is open, if any
+
+// Where Back goes from each page. Opening a page from a different one changes
+// this. Pages that aren't here go back to the menu.
+const backPages = {
+  "all-projects": "collection",
+  secrets: "collection",
+  stats: "collection",
+  "card-stats": "collection",
+  project: "all-projects",
+};
 
 function findProject(id) {
   return CONTENT.projects.find((project) => project.id === id);
 }
 
 function openProject(id) {
+  backPages.project = currentPage;
   location.hash = `project/${id}`;
 }
 
+function openPage(name) {
+  backPages[name] = currentPage;
+  location.hash = name;
+}
+
 function goBack() {
-  location.hash = lastProject ? lastList : "home";
+  location.hash = backPages[currentPage] ?? "home";
 }
 
 function showCurrentPage() {
@@ -102,33 +118,39 @@ function showCurrentPage() {
   lastProject = current === "project" ? findProject(id) : null;
   if (lastProject) {
     showDetails(lastProject);
+    recordProject(lastProject);
   } else if (current === "project") {
-    current = "collection"; // the address has an unknown id
+    current = "all-projects"; // the address has an unknown id
   }
-  if (current === "projects" || current === "collection") lastList = current;
 
   for (const page of document.querySelectorAll(".page")) {
     page.hidden = page.id !== current;
   }
   document.getElementById("options-button").hidden = current === "options";
   scrollTo(0, 0);
-  return current;
+  currentPage = current;
 }
 
 addEventListener("hashchange", () => {
   const closedProject = lastProject;
-  const current = showCurrentPage();
+  const closedPage = currentPage;
+  showCurrentPage();
 
   // Back from a project, return to its place in the list
   const listButton =
-    closedProject && document.querySelector(`#${current} [data-project="${closedProject.id}"]`);
+    closedProject && document.querySelector(`#${currentPage} [data-project="${closedProject.id}"]`);
   if (listButton) {
     listButton.scrollIntoView({ block: "center" });
     listButton.focus({ preventScroll: true });
     return;
   }
 
-  const focusTarget = current === "home" ? lastMenuButton : document.querySelector(`#${current} h2`);
+  // Back from any other page, return to the button that opened it
+  const openingButton =
+    currentPage === "home"
+      ? lastMenuButton
+      : document.querySelector(`#${currentPage} [data-page="${closedPage}"]`);
+  const focusTarget = openingButton ?? document.querySelector(`#${currentPage} h2`);
   focusTarget?.focus({ preventScroll: true });
 });
 
@@ -136,7 +158,7 @@ document.addEventListener("click", (event) => {
   const menuButton = event.target.closest("[data-page]");
   if (menuButton) {
     if (!menuButton.closest("section, #unlock-notice")) lastMenuButton = menuButton;
-    location.hash = menuButton.dataset.page;
+    openPage(menuButton.dataset.page);
   }
   const detailsButton = event.target.closest(".details-button");
   if (detailsButton) openProject(detailsButton.dataset.project);

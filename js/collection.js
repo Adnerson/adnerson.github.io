@@ -1,5 +1,5 @@
-// The Collection page: every project as a card. Picking a card whose
-// info box is already open goes to that project's own page.
+// The Collection menu, and its page with every project as a card. Picking a card
+// whose info box is already open goes to that project's own page.
 
 function renderCollectionCard(project, index) {
   return `
@@ -23,6 +23,10 @@ function renderCollectionInfo(project) {
 }
 
 function setUpCollection() {
+  document.getElementById("project-count").textContent = `${CONTENT.projects.length} cards`;
+  document.getElementById("deck-count").textContent = `${featuredProjects.length} decks`;
+  document.getElementById("skill-count").textContent = `${CONTENT.skills.length} cards`;
+
   const list = document.getElementById("collection-list");
   list.innerHTML = renderList(CONTENT.projects, renderCollectionCard);
   document.getElementById("collection-hint").textContent = hasHover

@@ -3,6 +3,7 @@
 
 const secretList = document.getElementById("secret-list");
 const collectionButton = document.querySelector('nav [data-page="collection"]');
+const secretsButton = document.getElementById("secrets-button");
 const unlockNotice = document.getElementById("unlock-notice");
 const NOTICE_TIME = 6000; // milliseconds the notice stays on screen
 
@@ -45,15 +46,17 @@ function updateSecrets() {
   const known = CONTENT.secrets.filter((secret) => !secret.hidden || isFound(secret));
   const total = known.length;
   const found = known.filter(isFound).length;
+  document.getElementById("secret-count").textContent = `${found} / ${total}`;
   document.getElementById("secret-hint").textContent =
     found === total
       ? `You found all ${total}. Nice hands!`
       : `Found ${found} of ${total}. Play the right hands on the menu to turn over the rest.`;
 }
 
-// The "!" on the menu's Collection button
+// The "!" on the Collection button, and on the Secret cards button inside it
 function setBadge(isVisible) {
   collectionButton.classList.toggle("has-badge", isVisible);
+  secretsButton.classList.toggle("has-badge", isVisible);
   save("unseenSecret", isVisible);
 }
 
@@ -106,13 +109,8 @@ function setUpSecrets() {
   makeDraggable(secretList, hideInfo);
   makeTiltable(secretList);
 
-  // The notice goes straight to the secret cards, which are below the projects
-  unlockNotice.addEventListener("click", () => {
-    addEventListener("hashchange", () => secretList.scrollIntoView({ block: "center" }), { once: true });
-  });
-
   addEventListener("hashchange", () => {
     hideNotice();
-    if (location.hash === "#collection") setBadge(false);
+    if (location.hash === "#secrets") setBadge(false);
   });
 }

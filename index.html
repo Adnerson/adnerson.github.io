@@ -20,7 +20,7 @@
     />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" />
-    <link rel="stylesheet" href="style.css?v=367794106" />
+    <link rel="stylesheet" href="style.css?v=4109365740" />
   </head>
   <body>
     <canvas id="background" aria-hidden="true"></canvas>
@@ -72,11 +72,38 @@
         </div>
         <p id="deck-status" class="visually-hidden" role="status"></p>
         <button id="open-deck" class="button blue details-button">Open project</button>
-        <button id="see-all" class="button green" data-page="collection"></button>
+        <button id="see-all" class="button green" data-page="all-projects"></button>
         <button class="button orange back">Back</button>
       </div>
     </section>
     <section id="collection" class="page" hidden>
+      <div class="panel collection-menu">
+        <h2 tabindex="-1">Collection</h2>
+        <div class="collection-buttons">
+          <div>
+            <button class="button red tall" data-page="all-projects">
+              All projects <small id="project-count"></small>
+            </button>
+            <button class="button red" data-page="projects">
+              Featured decks <small id="deck-count"></small>
+            </button>
+            <button class="button red" data-page="skills">Skills <small id="skill-count"></small></button>
+          </div>
+          <div>
+            <button id="secrets-button" class="button red" data-page="secrets">
+              Secret cards <small id="secret-count"></small>
+            </button>
+            <div class="button-group">
+              <span>Records</span>
+              <button class="button purple" data-page="stats">Stats</button>
+              <button class="button blue" data-page="card-stats">Card stats</button>
+            </div>
+          </div>
+        </div>
+        <button class="button orange back">Back</button>
+      </div>
+    </section>
+    <section id="all-projects" class="page" hidden>
       <div class="panel wide">
         <h2 tabindex="-1">Everything I've made</h2>
         <p id="collection-hint" class="hint"></p>
@@ -84,11 +111,40 @@
           <div id="collection-list" class="joker-list"></div>
           <div id="collection-info" class="info-box" role="tooltip" hidden></div>
         </div>
-        <h3 class="list-title">Secret cards</h3>
+        <button class="button orange back">Back</button>
+      </div>
+    </section>
+    <section id="secrets" class="page" hidden>
+      <div class="panel wide">
+        <h2 tabindex="-1">Secret cards</h2>
         <p id="secret-hint" class="hint"></p>
         <div class="info-area">
           <div id="secret-list" class="joker-list"></div>
           <div id="secret-info" class="info-box" role="tooltip" hidden></div>
+        </div>
+        <button class="button orange back">Back</button>
+      </div>
+    </section>
+    <section id="stats" class="page" hidden>
+      <div class="panel wide">
+        <h2 tabindex="-1">Stats</h2>
+        <div class="stat-columns">
+          <dl id="stat-list"></dl>
+          <div>
+            <dl id="progress-list"></dl>
+            <button class="button red" data-page="card-stats">Card stats</button>
+          </div>
+        </div>
+        <button class="button orange back">Back</button>
+      </div>
+    </section>
+    <section id="card-stats" class="page" hidden>
+      <div class="panel wide">
+        <h2 tabindex="-1">Card stats</h2>
+        <div id="graph-tabs" role="group" aria-label="Graphs"></div>
+        <div id="graph">
+          <p id="graph-legend" aria-live="polite"></p>
+          <ol id="graph-bars"></ol>
         </div>
         <button class="button orange back">Back</button>
       </div>
@@ -127,7 +183,7 @@
     </section>
 
     <!-- Says when a secret card is found -->
-    <div role="status"><button id="unlock-notice" class="button" data-page="collection"></button></div>
+    <div role="status"><button id="unlock-notice" class="button" data-page="secrets"></button></div>
 
     <!-- A project picture at full size. js/details.js opens it -->
     <dialog id="picture-viewer" aria-label="Picture"></dialog>
@@ -136,23 +192,25 @@
     <div id="crt" aria-hidden="true"></div>
 
     <!-- The order matters: later scripts use the earlier ones -->
-    <script src="content.js?v=367794106"></script>
-    <script src="js/pixel-art.js?v=367794106"></script>
-    <script src="js/logos.js?v=367794106"></script>
-    <script src="js/settings.js?v=367794106"></script>
-    <script src="js/sound.js?v=367794106"></script>
-    <script src="js/background.js?v=367794106"></script>
-    <script src="js/pages.js?v=367794106"></script>
-    <script src="js/details.js?v=367794106"></script>
-    <script src="js/info-box.js?v=367794106"></script>
-    <script src="js/drag-cards.js?v=367794106"></script>
-    <script src="js/tilt.js?v=367794106"></script>
-    <script src="js/decks.js?v=367794106"></script>
-    <script src="js/collection.js?v=367794106"></script>
-    <script src="js/secrets.js?v=367794106"></script>
-    <script src="js/cards.js?v=367794106"></script>
-    <script src="js/skills.js?v=367794106"></script>
-    <script src="js/options.js?v=367794106"></script>
-    <script src="js/main.js?v=367794106"></script>
+    <script src="content.js?v=4109365740"></script>
+    <script src="js/pixel-art.js?v=4109365740"></script>
+    <script src="js/logos.js?v=4109365740"></script>
+    <script src="js/settings.js?v=4109365740"></script>
+    <script src="js/sound.js?v=4109365740"></script>
+    <script src="js/background.js?v=4109365740"></script>
+    <script src="js/pages.js?v=4109365740"></script>
+    <script src="js/details.js?v=4109365740"></script>
+    <script src="js/info-box.js?v=4109365740"></script>
+    <script src="js/drag-cards.js?v=4109365740"></script>
+    <script src="js/tilt.js?v=4109365740"></script>
+    <script src="js/decks.js?v=4109365740"></script>
+    <script src="js/collection.js?v=4109365740"></script>
+    <script src="js/secrets.js?v=4109365740"></script>
+    <script src="js/cards.js?v=4109365740"></script>
+    <script src="js/skills.js?v=4109365740"></script>
+    <script src="js/stats.js?v=4109365740"></script>
+    <script src="js/graphs.js?v=4109365740"></script>
+    <script src="js/options.js?v=4109365740"></script>
+    <script src="js/main.js?v=4109365740"></script>
   </body>
 </html>
